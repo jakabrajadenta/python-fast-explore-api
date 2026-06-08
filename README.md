@@ -201,17 +201,17 @@ pip install -r requirements.txt
 
 ### 5. Siapkan Database PostgreSQL
 
-Buat database `go_explore` terlebih dahulu, lalu jalankan SQL secara berurutan:
+Buat database `python_explore` terlebih dahulu, lalu jalankan SQL secara berurutan:
 
 ```bash
 # Buat database (jika belum ada)
-psql -U postgres -c "CREATE DATABASE go_explore;"
+psql -U postgres -c "CREATE DATABASE python_explore;"
 
 # Jalankan DDL (schema, tabel, index, trigger)
-psql -U postgres -d go_explore -f sql/ddl.sql
+psql -U postgres -d python_explore -f sql/ddl.sql
 
 # Jalankan DML — seed data 5 user contoh (opsional)
-psql -U postgres -d go_explore -f sql/dml.sql
+psql -U postgres -d python_explore -f sql/dml.sql
 ```
 
 > Alternatif: buka file `.sql` via DBeaver, pgAdmin, atau tool SQL apa pun dan eksekusi secara manual.
@@ -231,7 +231,7 @@ nano .env
 Isi minimal yang perlu diubah:
 
 ```env
-DATABASE_URL=postgresql+asyncpg://postgres:PASSWORD_ANDA@localhost:5432/go_explore
+DATABASE_URL=postgresql+asyncpg://postgres:PASSWORD_ANDA@localhost:5432/python_explore
 ```
 
 ---
@@ -247,7 +247,7 @@ Semua variabel dibaca dari file `.env`. Dapat juga di-override langsung via envi
 | `DEBUG` | `false` | Jika `true`, aktifkan SQL echo ke konsol |
 | `HOST` | `0.0.0.0` | Bind address server |
 | `PORT` | `8000` | Port server |
-| `DATABASE_URL` | `postgresql+asyncpg://postgres:postgres@localhost:5432/go_explore` | Connection string PostgreSQL — **wajib diubah** |
+| `DATABASE_URL` | `postgresql+asyncpg://postgres:postgres@localhost:5432/python_explore` | Connection string PostgreSQL — **wajib diubah** |
 | `DB_POOL_SIZE` | `5` | Jumlah koneksi permanen di pool |
 | `DB_MAX_OVERFLOW` | `10` | Koneksi ekstra di atas pool (sementara) |
 | `DB_ECHO` | `false` | Print query SQL mentah ke konsol |
@@ -264,7 +264,7 @@ DEBUG=false
 HOST=0.0.0.0
 PORT=8000
 
-DATABASE_URL=postgresql+asyncpg://postgres:rahasia@localhost:5432/go_explore
+DATABASE_URL=postgresql+asyncpg://postgres:rahasia@localhost:5432/python_explore
 DB_POOL_SIZE=5
 DB_MAX_OVERFLOW=10
 DB_ECHO=false
@@ -298,7 +298,7 @@ Log startup yang normal terlihat seperti ini:
 
 ```
 2026-06-04 10:00:00.001 | INFO     | trace_id=- | app.main | Starting up User Management API v1.0.0
-2026-06-04 10:00:00.002 | INFO     | trace_id=- | app.main | Database: localhost:5432/go_explore
+2026-06-04 10:00:00.002 | INFO     | trace_id=- | app.main | Database: localhost:5432/python_explore
 INFO:     Application startup complete.
 INFO:     Uvicorn running on http://0.0.0.0:8000
 ```
@@ -814,13 +814,13 @@ uvicorn main:app --reload
 
 ---
 
-### `asyncpg.exceptions.InvalidCatalogNameError: database "go_explore" does not exist`
+### `asyncpg.exceptions.InvalidCatalogNameError: database "python_explore" does not exist`
 
 Database belum dibuat. Buat dulu:
 
 ```bash
-psql -U postgres -c "CREATE DATABASE go_explore;"
-psql -U postgres -d go_explore -f sql/ddl.sql
+psql -U postgres -c "CREATE DATABASE python_explore;"
+psql -U postgres -d python_explore -f sql/ddl.sql
 ```
 
 ---
@@ -831,7 +831,7 @@ Periksa `DATABASE_URL` di file `.env`. Pastikan host, port, username, password, 
 
 ```bash
 # Test koneksi langsung
-psql "postgresql://postgres:PASSWORD@localhost:5432/go_explore"
+psql "postgresql://postgres:PASSWORD@localhost:5432/python_explore"
 ```
 
 ---
@@ -841,7 +841,7 @@ psql "postgresql://postgres:PASSWORD@localhost:5432/go_explore"
 DDL belum dijalankan. Jalankan:
 
 ```bash
-psql -U postgres -d go_explore -f sql/ddl.sql
+psql -U postgres -d python_explore -f sql/ddl.sql
 ```
 
 ---
