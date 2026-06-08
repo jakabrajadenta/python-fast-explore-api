@@ -1,4 +1,4 @@
-# python-fast-explore-api
+# Python Fast Explore API
 
 REST API untuk **User Management** yang dibangun dengan **FastAPI** dan **PostgreSQL**. Proyek ini merupakan eksplorasi best-practice pengembangan API Python modern, mencakup layered architecture, validasi input ketat, dan sistem logging end-to-end berbasis Trace ID.
 
